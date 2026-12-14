@@ -1,14 +1,23 @@
 // default app configuration
+const required = (name) => {
+    const value = process.env[name];
+    if (!value) {
+        throw new Error(`Environment variable ${name} is not set`);
+    }
+    return value;
+};
+
 const port = process.env.PORT || 4000;
-let db = process.env.MONGODB_URI || "mongodb://localhost:27017/nodegoat";
+const db = required("MONGODB_URI");
 
 module.exports = {
     port,
     db,
-    cookieSecret: "session_cookie_secret_key_here",
-    cryptoKey: "a_secure_key_for_crypto_here",
+    cookieSecret: required("COOKIE_SECRET"),
+    cookieSecure: process.env.COOKIE_SECURE === "true",
+    sessionMaxAgeMs: 30 * 60 * 1000,
+    cryptoKey: required("CRYPTO_KEY"),
     cryptoAlgo: "aes256",
     hostName: "localhost",
     environmentalScripts: []
 };
-
